@@ -271,7 +271,7 @@ It:
 To connect it manually:
 
 1. Open **Cloud Build → Triggers** in Google Cloud.
-2. Connect the `elegantelefant/word` GitHub repository.
+2. Connect the `elefantlegal/word` GitHub repository.
 3. Create a trigger for pushes to `main`.
 4. Configure the trigger to use `cloudbuild.yaml`.
 
