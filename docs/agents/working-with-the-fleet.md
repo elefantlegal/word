@@ -1,6 +1,6 @@
 # Working with the fleet
 
-How work moves through `elegantelefant/word` when the owner, an autonomous coding fleet (Codex/Claude lanes supervised by a Claude session) and human developers share it. Same rules as the monorepo's `docs/agents/burndown.md`; the commands are this repo's. `CLAUDE.md` is the summary, this is the reference.
+How work moves through `elefantlegal/word` when the owner, an autonomous coding fleet (Codex/Claude lanes supervised by a Claude session) and human developers share it. Same rules as the monorepo's `docs/agents/burndown.md`; the commands are this repo's. `CLAUDE.md` is the summary, this is the reference.
 
 ## Roles
 
