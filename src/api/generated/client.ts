@@ -3,7 +3,7 @@
  * Do not edit manually.
  * elefant-api
  * Legal AI platform API. Provides search, drafting, review, research, citation checking, and conversational AI for legal professionals.
- * OpenAPI spec version: 0.371.226
+ * OpenAPI spec version: 0.371.230
  */
 import { contractFetch } from '../client.ts';
 /**
