@@ -3,7 +3,7 @@
   "info": {
     "title": "elefant-api",
     "description": "Legal AI platform API. Provides search, drafting, review, research, citation checking, and conversational AI for legal professionals.",
-    "version": "0.371.233"
+    "version": "0.371.235"
   },
   "paths": {
     "/health": {
@@ -49299,6 +49299,7 @@
           "search-us_nc_legislation",
           "search-us_nj_legislation",
           "search-us_pa_legislation",
+          "search-us_va",
           "search-in_cases_v2",
           "search-in_legislation",
           "search-jp_cases",
@@ -51481,6 +51482,18 @@
             ],
             "title": "Content",
             "description": "Document text or the selected provision, with a notice when text is unavailable; null when the source supplies none. API keys receive text only for legislation."
+          },
+          "caseSummary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Casesummary",
+            "description": "Court-prepared case summary supplied with the judgment; null when unavailable."
           },
           "provisions": {
             "anyOf": [
@@ -62023,6 +62036,7 @@
           "US_NC",
           "US_NJ",
           "US_PA",
+          "US_VA",
           "IN",
           "JP",
           "KR",
