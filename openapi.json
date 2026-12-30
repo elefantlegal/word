@@ -3,7 +3,7 @@
   "info": {
     "title": "elefant-api",
     "description": "Legal AI platform API. Provides search, drafting, review, research, citation checking, and conversational AI for legal professionals.",
-    "version": "0.371.235"
+    "version": "0.371.237"
   },
   "paths": {
     "/health": {
@@ -49300,6 +49300,9 @@
           "search-us_nj_legislation",
           "search-us_pa_legislation",
           "search-us_va",
+          "search-us_fl_legislation",
+          "search-us_wa_legislation",
+          "search-us_il",
           "search-in_cases_v2",
           "search-in_legislation",
           "search-jp_cases",
@@ -51540,6 +51543,32 @@
             ],
             "title": "Stubreason",
             "description": "Source reason code for a placeholder, for programmatic use; null for a document that is not a placeholder."
+          },
+          "formImages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Formimages",
+            "description": "Validated official-site image URLs for SG Schedule form images, in document order."
+          },
+          "sourceHtml": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourcehtml",
+            "description": "Sanitised original SG Schedule table markup; null when absent, unsafe, oversized, or omitted."
+          },
+          "sourceHtmlOmitted": {
+            "type": "boolean",
+            "title": "Sourcehtmlomitted",
+            "description": "Whether original SG Schedule markup was omitted because it exceeded the storage size cap.",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -62037,6 +62066,9 @@
           "US_NJ",
           "US_PA",
           "US_VA",
+          "US_FL",
+          "US_WA",
+          "US_IL",
           "IN",
           "JP",
           "KR",
