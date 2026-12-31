@@ -3,7 +3,7 @@
   "info": {
     "title": "elefant-api",
     "description": "Legal AI platform API. Provides search, drafting, review, research, citation checking, and conversational AI for legal professionals.",
-    "version": "0.371.238"
+    "version": "0.371.239"
   },
   "paths": {
     "/health": {
@@ -42707,6 +42707,33 @@
             "type": "object",
             "title": "Metadata",
             "description": "Structured metadata; bare referral keys only when entryType is referral."
+          },
+          "eventDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eventdate",
+            "description": "Date the act happened, no later than today in UTC."
+          },
+          "performedByName": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Performedbyname",
+            "description": "Name of the person who performed the act, distinct from the recording user."
           }
         },
         "additionalProperties": false,
