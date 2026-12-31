@@ -3,7 +3,7 @@
   "info": {
     "title": "elefant-api",
     "description": "Legal AI platform API. Provides search, drafting, review, research, citation checking, and conversational AI for legal professionals.",
-    "version": "0.371.237"
+    "version": "0.371.238"
   },
   "paths": {
     "/health": {
@@ -18294,7 +18294,7 @@
           "scan"
         ],
         "summary": "Scan Watching",
-        "description": "Read the caller's own Briefcase follows and each source's latest check state.",
+        "description": "Read the caller's Briefcase follows across active orgs and each source's check state.",
         "operationId": "scan_watching",
         "responses": {
           "200": {
@@ -61294,6 +61294,39 @@
               }
             ],
             "title": "Excerpt"
+          },
+          "legisId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legisid"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
           }
         },
         "additionalProperties": false,
