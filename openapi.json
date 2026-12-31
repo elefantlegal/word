@@ -3,7 +3,7 @@
   "info": {
     "title": "elefant-api",
     "description": "Legal AI platform API. Provides search, drafting, review, research, citation checking, and conversational AI for legal professionals.",
-    "version": "0.371.239"
+    "version": "0.371.241"
   },
   "paths": {
     "/health": {
@@ -42721,6 +42721,19 @@
             "title": "Eventdate",
             "description": "Date the act happened, no later than today in UTC."
           },
+          "correctsSequence": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correctssequence",
+            "description": "Sequence number of an earlier non-referral entry in this programme to correct."
+          },
           "performedByName": {
             "anyOf": [
               {
@@ -42734,6 +42747,18 @@
             ],
             "title": "Performedbyname",
             "description": "Name of the person who performed the act, distinct from the recording user."
+          },
+          "fileId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fileid",
+            "description": "Optional ID of a ready file the caller can read to attach and hash."
           }
         },
         "additionalProperties": false,
