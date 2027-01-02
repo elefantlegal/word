@@ -3,7 +3,7 @@
   "info": {
     "title": "elefant-api",
     "description": "Legal AI platform API. Provides search, drafting, review, research, citation checking, and conversational AI for legal professionals.",
-    "version": "0.371.241"
+    "version": "0.371.242"
   },
   "paths": {
     "/health": {
@@ -18006,6 +18006,101 @@
         },
         "x-stability": "stable",
         "x-consumer": "partner"
+      }
+    },
+    "/api/v1/corpus/{legis_id}/compare": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Compare Legal Versions",
+        "description": "Compare two dated versions of a Singapore legislative provision side by side using deterministic corpus text comparison. Refuses unsupported jurisdictions or missing versions fail-closed and returns nearest available version dates when recorded.",
+        "operationId": "compare_legal_versions",
+        "parameters": [
+          {
+            "name": "legis_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 256,
+              "description": "Singapore legislative provision identifier to compare",
+              "title": "Legis Id"
+            },
+            "description": "Singapore legislative provision identifier to compare"
+          },
+          {
+            "name": "from_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Earlier date (YYYY-MM-DD) to compare from",
+              "title": "From Date"
+            },
+            "description": "Earlier date (YYYY-MM-DD) to compare from"
+          },
+          {
+            "name": "to_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Later date (YYYY-MM-DD) to compare to",
+              "title": "To Date"
+            },
+            "description": "Later date (YYYY-MM-DD) to compare to"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegalVersionCompareResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backend dependency unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unrecognised legis_id, unsupported jurisdiction, or invalid date range"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "x-stability": "stable",
+        "x-consumer": "fe"
       }
     },
     "/api/v1/corpus/{legis_id}/connections": {
@@ -53741,6 +53836,101 @@
         "title": "LegalTimelineResponse",
         "description": "Timeline of all versions of a document."
       },
+      "LegalVersionCompareResponse": {
+        "properties": {
+          "legisId": {
+            "type": "string",
+            "title": "Legisid",
+            "description": "Base legislative provision identifier"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "compared",
+              "not_compared"
+            ],
+            "title": "Status",
+            "description": "Whether two versions were compared or comparison was refused fail-closed"
+          },
+          "identical": {
+            "type": "boolean",
+            "title": "Identical",
+            "description": "True when two distinct versions carry identical wording with no word changes",
+            "default": false
+          },
+          "earlier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProvisionVersionSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Earlier resolved provision version; null when not compared"
+          },
+          "later": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProvisionVersionSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Later resolved provision version; null when not compared"
+          },
+          "diff": {
+            "items": {
+              "$ref": "#/components/schemas/ProvisionWordDiffItem"
+            },
+            "type": "array",
+            "title": "Diff",
+            "description": "Word-level diff sequence from compare_provision when status is compared"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason",
+            "description": "Machine-readable refusal reason from compare_provision when not compared"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message",
+            "description": "Plain-language explanation when two versions could not be compared"
+          },
+          "nearestDates": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "title": "Nearestdates",
+            "description": "Nearest available version effective dates from the provision timeline"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "legisId",
+          "status"
+        ],
+        "title": "LegalVersionCompareResponse",
+        "description": "Side-by-side comparison of two dated versions of a Singapore legislative provision."
+      },
       "LegislationChangeItem": {
         "properties": {
           "changeKey": {
@@ -58482,6 +58672,69 @@
           "promptTypes"
         ],
         "title": "PromptTypesResponse"
+      },
+      "ProvisionVersionSnapshot": {
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "title": "Documentid",
+            "description": "Corpus document identifier for this version"
+          },
+          "requestedDate": {
+            "type": "string",
+            "format": "date",
+            "title": "Requesteddate",
+            "description": "Date requested by the caller"
+          },
+          "versionDate": {
+            "type": "string",
+            "format": "date",
+            "title": "Versiondate",
+            "description": "Effective date of the resolved version"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Plain text of the provision at this version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "documentId",
+          "requestedDate",
+          "versionDate",
+          "text"
+        ],
+        "title": "ProvisionVersionSnapshot",
+        "description": "One dated version of a legislative provision included in a comparison."
+      },
+      "ProvisionWordDiffItem": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "same",
+              "removed",
+              "added"
+            ],
+            "title": "Op",
+            "description": "Diff operation: same, removed (earlier only), or added (later only)"
+          },
+          "word": {
+            "type": "string",
+            "title": "Word",
+            "description": "Word token from the provision text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "op",
+          "word"
+        ],
+        "title": "ProvisionWordDiffItem",
+        "description": "Single word-level diff token produced by compare_provision."
       },
       "ReadyResponse": {
         "properties": {
